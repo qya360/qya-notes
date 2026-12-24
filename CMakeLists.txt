@@ -49,7 +49,7 @@ qya_notes_dll(qya_notes_shell "QYaNotes.Shell"
 )
 target_link_libraries(qya_notes_shell PUBLIC qya_notes_page ${QYA_NOTES_LIBS} PRIVATE ${QYA_NOTES_WIN_LIBS})
 
-set(QYA_APP_ICON "${CMAKE_CURRENT_SOURCE_DIR}/resources/qya-notes.ico")
+set(QYA_APP_ICON "${CMAKE_CURRENT_SOURCE_DIR}/resources/qya-notes-plate.ico")
 configure_file("${CMAKE_CURRENT_SOURCE_DIR}/resources/app.rc.in" "${CMAKE_BINARY_DIR}/resources/app.rc" @ONLY)
 set(QYA_APP_RC "${CMAKE_BINARY_DIR}/resources/app.rc")
 add_executable(qya_notes WIN32 "${CMAKE_CURRENT_SOURCE_DIR}/app/main.cpp" "${QYA_APP_RC}")
