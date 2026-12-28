@@ -2,10 +2,15 @@
 
 #include "app/notes_host.h"
 #include "qya/ui/ui.h"
+#include "reminder/toast_activation.h"
 
-int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
+int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR commandLine, int)
 {
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    const std::wstring activationUri = infra::extractActivationUri(commandLine);
+    if (!activationUri.empty()) {
+        infra::writeToastActivation(infra::toastPendingPath(L"qingya_notes_toast.txt"), activationUri);
+    }
 
     HANDLE mutex = CreateMutexW(nullptr, TRUE, L"Local\\QyaNotes.SingleInstance");
     const bool alreadyRunning = mutex != nullptr && GetLastError() == ERROR_ALREADY_EXISTS;

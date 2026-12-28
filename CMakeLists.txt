@@ -30,7 +30,7 @@ set(QYA_NOTES_LIBS
     qya_core_base qya_core_notes qya_core_settings
     qya_platform_config qya_platform_fs
 )
-set(QYA_NOTES_WIN_LIBS user32 gdi32 gdiplus imm32 shlwapi dwmapi)
+set(QYA_NOTES_WIN_LIBS user32 gdi32 gdiplus imm32 shlwapi dwmapi comdlg32)
 
 function(qya_notes_dll target output_name)
     add_library(${target} SHARED ${ARGN})
@@ -41,6 +41,7 @@ endfunction()
 qya_notes_dll(qya_notes_page "QYaNotes.Page"
     "${CMAKE_CURRENT_SOURCE_DIR}/app/pages/common/feature_page.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/app/pages/items_page.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/app/pages/note_card_page.cpp"
 )
 target_link_libraries(qya_notes_page PUBLIC ${QYA_NOTES_LIBS})
 
